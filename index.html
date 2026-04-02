@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #74ebd5, #ACB6E5);
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            margin: 30px auto;
+            width: 60%;
+            border-radius: 10px;
+            box-shadow: 0px 5px 15px rgba(0,0,0,0.2);
+        }
+
+        input {
+            padding: 10px;
+            margin: 10px;
+            width: 25%;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            padding: 10px 15px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #45a049;
+        }
+
+        .student {
+            background: #f9f9f9;
+            margin: 10px;
+            padding: 10px;
+            border-radius: 8px;
+            box-shadow: 0px 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .delete {
+            background: red;
+        }
+
+        .edit {
+            background: orange;
+        }
+
+        #search {
+            width: 50%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🎓 Student Registration System</h1>
+
+    <div class="container">
+        <input type="text" id="name" placeholder="Enter Name">
+        <input type="email" id="email" placeholder="Enter Email">
+        <input type="text" id="course" placeholder="Enter Course">
+        <button onclick="addStudent()">Add Student</button>
+
+        <br><br>
+
+        <input type="text" id="search" placeholder="🔍 Search Student..." onkeyup="searchStudent()">
+
+        <h2>Total Students: <span id="count">0</span></h2>
+
+        <div id="list"></div>
+    </div>
+
+<script>
+    let students = [];
+    let editIndex = -1;
+
+    function addStudent() {
+        let name = document.getElementById("name").value;
+        let email = document.getElementById("email").value;
+        let course = document.getElementById("course").value;
+
+        if (name === "" || email === "" || course === "") {
+            alert("Fill all fields!");
+            return;
+        }
+
+        if (editIndex === -1) {
+            students.push({name, email, course});
+        } else {
+            students[editIndex] = {name, email, course};
+            editIndex = -1;
+        }
+
+        displayStudents();
+        clearFields();
+    }
+
+    function displayStudents() {
+        let list = document.getElementById("list");
+        list.innerHTML = "";
+
+        students.forEach((s, index) => {
+            list.innerHTML += `
+                <div class="student">
+                    <b>${s.name}</b> <br>
+                    ${s.email} <br>
+                    ${s.course} <br><br>
+
+                    <button class="edit" onclick="editStudent(${index})">Edit</button>
+                    <button class="delete" onclick="deleteStudent(${index})">Delete</button>
+                </div>
+            `;
+        });
+
+        document.getElementById("count").innerText = students.length;
+    }
+
+    function deleteStudent(index) {
+        students.splice(index, 1);
+        displayStudents();
+    }
+
+    function editStudent(index) {
+        let s = students[index];
+
+        document.getElementById("name").value = s.name;
+        document.getElementById("email").value = s.email;
+        document.getElementById("course").value = s.course;
+
+        editIndex = index;
+    }
+
+    function searchStudent() {
+        let input = document.getElementById("search").value.toLowerCase();
+        let list = document.getElementById("list");
+        list.innerHTML = "";
+
+        students.forEach((s, index) => {
+            if (s.name.toLowerCase().includes(input)) {
+                list.innerHTML += `
+                    <div class="student">
+                        <b>${s.name}</b> <br>
+                        ${s.email} <br>
+                        ${s.course} <br><br>
+
+                        <button class="edit" onclick="editStudent(${index})">Edit</button>
+                        <button class="delete" onclick="deleteStudent(${index})">Delete</button>
+                    </div>
+                `;
+            }
+        });
+    }
+
+    function clearFields() {
+        document.getElementById("name").value = "";
+        document.getElementById("email").value = "";
+        document.getElementById("course").value = "";
+    }
+</script>
+
+</body>
+</html>
